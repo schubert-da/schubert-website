@@ -28,7 +28,7 @@ collections:
     fields:
       - { label: Title, name: title, widget: string }
       - { label: Description, name: description, widget: string, required: false }
-      - { label: Image, name: image, widget: image, multiple: true, max: 5 }
+
       - { label: Location, name: location, widget: string, required: false }
       - { label: Upload date, name: date, widget: datetime, picker_utc: true, default: '{{now}}' }
       - { label: Tags, name: tags, widget: list }
@@ -110,3 +110,51 @@ collections:
                   max: 3,
                   default: 2
                 }
+
+  - name: materials
+    label: Materials
+    folder: src/content/materials
+    format: json
+    slug: '{{slug}}'
+    create: true
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - { label: 'Sketchbook', value: sketchbook }
+          - { label: 'Alcohol marker', value: alcohol_marker }
+          - { label: 'Fineliner', value: fineliner }
+          - { label: 'Other', value: other }
+        default: alcohol_marker
+      - label: Image
+        name: image
+        widget: image
+        multiple: false
+        media_libraries:
+          default:
+            config:
+              transformations:
+                raster_image:
+                  format: webp
+                  quality: 80
+                  width: 800
+                  # height omitted → preserves aspect ratio
+      - label: Description
+        name: description
+        widget: markdown
+        hint: 'You can use markdown to format the description (e.g. **bold** or _italic_)'
+      - label: Purchase details
+        name: purchaseDetails
+        widget: object
+        fields:
+          - { label: Source, name: source, widget: string }
+          - { label: Amount, name: amount, widget: string, required: false }
+          - { label: Notes, name: notes, widget: string, required: false }
+      - label: Timeline
+        name: timeline
+        widget: object
+        fields:
+          - { label: From, name: from, widget: datetime, picker_utc: true, required: false }
+          - { label: To, name: to, widget: datetime, picker_utc: true, required: false }
