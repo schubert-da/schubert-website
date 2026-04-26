@@ -91,70 +91,28 @@
 	}
 </script>
 
-<div class="scene-container" use:openingAnimation>
-	<img class="placeholder-image" src={CareerBackground} alt="Layer" />
+<div
+	class="scene-container relative flex h-full w-full items-center justify-center overflow-hidden bg-palette-yellow-muted"
+	use:openingAnimation
+>
+	<img class="placeholder-image h-auto w-full opacity-0" src={CareerBackground} alt="Layer" />
 	{#each layerConfig as { src, chartSrc, order, speed }, i}
 		<div
-			class="layer"
+			class="layer absolute top-[54%] left-1/2 z-(--order) flex h-full w-full items-center justify-center"
 			style="--order: {order}; --yTranslate: {calculateYTranslate($scrollerParams, speed)}%;"
 		>
-			<img class="art-image" {src} alt="Layer {i + 1}" />
-			<img class="chart-image" src={chartSrc} alt="Layer {i + 1}" />
+			<img class="art-image h-full w-full object-contain opacity-0" {src} alt="Layer {i + 1}" />
+			<img
+				class="chart-image absolute top-0 left-0 z-1 h-full w-full object-contain"
+				src={chartSrc}
+				alt="Layer {i + 1}"
+			/>
 		</div>
 	{/each}
 </div>
 
-<style lang="scss">
-	.scene-container {
-		position: relative;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-
-		width: 100%;
-		height: 100%;
-		background-color: var(--palette-yellow-muted);
-		overflow: hidden;
-
-		.placeholder-image {
-			width: 100%;
-			height: auto;
-			opacity: 0;
-		}
-
-		.layer {
-			position: absolute;
-			top: 54%;
-			left: 50%;
-			z-index: var(--order);
-			display: flex;
-			align-items: center;
-			justify-content: center;
-
-			width: 100%;
-			height: 100%;
-			transform: translate(-50%, calc(-50% + var(--yTranslate)));
-
-			img {
-				width: 100%;
-				height: 100%;
-				object-fit: contain;
-			}
-
-			img.art-image {
-				opacity: 0;
-			}
-
-			img.chart-image {
-				position: absolute;
-				top: 0;
-				left: 0;
-				width: 100%;
-				height: 100%;
-
-				z-index: 1;
-				opacity: 1;
-			}
-		}
+<style>
+	.layer {
+		transform: translate(-50%, calc(-50% + var(--yTranslate)));
 	}
 </style>

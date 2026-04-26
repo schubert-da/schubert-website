@@ -52,7 +52,7 @@
 		bind:this={cardElement}
 		class="hero-card flex h-full max-h-full w-full flex-col-reverse items-center gap-6 rounded-[20px] border border-[#929292] bg-background px-(--section-padding) py-8 md:flex-row md:justify-between md:gap-4 md:py-0 md:pl-12 md:pr-8"
 	>
-		<div class="z-1 w-full md:w-[45%]">
+		<div class="z-1 w-full md:w-[45%] flex flex-col items-start justify-start gap-4 md:gap-6">
 			<h2 class="title mb-4 text-size-3 md:mb-8">
 				Hi there, I&#x2019;m
 				<div
