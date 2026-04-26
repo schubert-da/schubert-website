@@ -13,6 +13,19 @@
     --text-size-3: var(--font-size-3);
     --text-size-4: var(--font-size-4);
     --text-size-5: var(--font-size-5);
+
+    /* Brand palette. Generates: bg-palette-*, text-palette-*, border-palette-*, etc. */
+    --color-palette-navy: #252B31;
+    --color-palette-blue: #76A5CB;
+    --color-palette-green: #93B8AB;
+    --color-palette-green-muted: #818E88;
+    --color-palette-yellow: #E8B955;
+    --color-palette-yellow-muted: #D1B16C;
+    --color-palette-light-brown: #A49890;
+
+    /* Other named colors. Generates: bg-background, text-grey, etc. */
+    --color-background: #F5F5F5;
+    --color-grey: #222;
 }
 
 @font-face {
@@ -31,16 +44,18 @@
 }
 
 :root {
-    --palette-navy: #252B31;
-    --palette-blue: #76A5CB;
-    --palette-green: #93B8AB;
-    --palette-green-muted: #818E88;
-    --palette-yellow: #E8B955;
-    --palette-yellow-muted: #D1B16C;
-    --palette-light-brown: #A49890;
+    /* Legacy aliases for the palette — prefer the bg-palette-* / text-palette-* utilities,
+       or var(--color-palette-*) directly, in new code. */
+    --palette-navy: var(--color-palette-navy);
+    --palette-blue: var(--color-palette-blue);
+    --palette-green: var(--color-palette-green);
+    --palette-green-muted: var(--color-palette-green-muted);
+    --palette-yellow: var(--color-palette-yellow);
+    --palette-yellow-muted: var(--color-palette-yellow-muted);
+    --palette-light-brown: var(--color-palette-light-brown);
 
-    --color-background: #F5F5F5;
-    --text-grey: #222;
+    /* --color-background is declared via @theme above */
+    --text-grey: var(--color-grey);
 
     --font-display: 'DM Serif Display', serif;
     --font-body: 'Inter Tight', sans-serif;
