@@ -3,6 +3,7 @@
 	import { navbarHeight } from '$lib/utils/stores';
 	import { onMount } from 'svelte';
 	import { gsap } from 'gsap';
+	import ParallaxGrid from '$lib/components/ParallaxScene/ParallaxGrid.svelte';
 
 	let captionHeight = 0;
 	let cardElement = 0;
