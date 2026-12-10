@@ -1,116 +1,116 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @import url('reset.css');
 
 @theme {
-    /* Custom font-size scale (Utopia steps), additive to Tailwind's defaults.
+	/* Custom font-size scale (Utopia steps), additive to Tailwind's defaults.
        Generates utilities: text-size--2 ... text-size-5
        Tailwind's built-in text-xs/sm/base/lg/... are unaffected. */
-    --text-size--2: var(--font-size--2);
-    --text-size--1: var(--font-size--1);
-    --text-size-0: var(--font-size-0);
-    --text-size-1: var(--font-size-1);
-    --text-size-2: var(--font-size-2);
-    --text-size-3: var(--font-size-3);
-    --text-size-4: var(--font-size-4);
-    --text-size-5: var(--font-size-5);
+	--text-size--2: var(--font-size--2);
+	--text-size--1: var(--font-size--1);
+	--text-size-0: var(--font-size-0);
+	--text-size-1: var(--font-size-1);
+	--text-size-2: var(--font-size-2);
+	--text-size-3: var(--font-size-3);
+	--text-size-4: var(--font-size-4);
+	--text-size-5: var(--font-size-5);
 
-    /* Brand palette. Generates: bg-palette-*, text-palette-*, border-palette-*, etc. */
-    --color-palette-navy: #252B31;
-    --color-palette-blue: #76A5CB;
-    --color-palette-green: #93B8AB;
-    --color-palette-green-muted: #818E88;
-    --color-palette-yellow: #E8B955;
-    --color-palette-yellow-muted: #D1B16C;
-    --color-palette-light-brown: #A49890;
+	/* Brand palette. Generates: bg-palette-*, text-palette-*, border-palette-*, etc. */
+	--color-palette-navy: #252b31;
+	--color-palette-blue: #76a5cb;
+	--color-palette-green: #93b8ab;
+	--color-palette-green-muted: #818e88;
+	--color-palette-yellow: #e8b955;
+	--color-palette-yellow-muted: #d1b16c;
+	--color-palette-light-brown: #a49890;
 
-    /* Other named colors. Generates: bg-background, text-grey, etc. */
-    --color-background: #F5F5F5;
-    --color-grey: #222;
+	/* Other named colors. Generates: bg-background, text-grey, etc. */
+	--color-background: #f5f5f5;
+	--color-grey: #222;
 }
 
 @font-face {
-    font-family: 'DM Serif Display';
-    src: url('/fonts/DMSerifDisplay-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
+	font-family: 'DM Serif Display';
+	src: url('/fonts/DMSerifDisplay-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
 }
 
 @font-face {
-    font-family: 'Inter Tight';
-    src: url('/fonts/InterTight-VariableFont_wght.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
+	font-family: 'Elms Sans';
+	src: url('/fonts/ElmsSans-VariableFont_wght.ttf') format('truetype');
+	font-weight: 100 900;
+	font-style: normal;
 }
 
 :root {
-    /* Legacy aliases for the palette — prefer the bg-palette-* / text-palette-* utilities,
+	/* Legacy aliases for the palette — prefer the bg-palette-* / text-palette-* utilities,
        or var(--color-palette-*) directly, in new code. */
-    --palette-navy: var(--color-palette-navy);
-    --palette-blue: var(--color-palette-blue);
-    --palette-green: var(--color-palette-green);
-    --palette-green-muted: var(--color-palette-green-muted);
-    --palette-yellow: var(--color-palette-yellow);
-    --palette-yellow-muted: var(--color-palette-yellow-muted);
-    --palette-light-brown: var(--color-palette-light-brown);
+	--palette-navy: var(--color-palette-navy);
+	--palette-blue: var(--color-palette-blue);
+	--palette-green: var(--color-palette-green);
+	--palette-green-muted: var(--color-palette-green-muted);
+	--palette-yellow: var(--color-palette-yellow);
+	--palette-yellow-muted: var(--color-palette-yellow-muted);
+	--palette-light-brown: var(--color-palette-light-brown);
 
-    /* --color-background is declared via @theme above */
-    --text-grey: var(--color-grey);
+	/* --color-background is declared via @theme above */
+	--text-grey: var(--color-grey);
 
-    --font-display: 'DM Serif Display', serif;
-    --font-body: 'Inter Tight', sans-serif;
+	--font-display: 'DM Serif Display', serif;
+	--font-body: 'Elms Sans', sans-serif;
 
+	/* @link https://utopia.fyi/type/calculator?c=320,16,1.2,1400,24,1.25,5,2,&s=0.75|0.5|0.25,1.5|2|3|4|6,s-l&g=s,l,xl,12 */
 
-    /* @link https://utopia.fyi/type/calculator?c=320,16,1.2,1400,24,1.25,5,2,&s=0.75|0.5|0.25,1.5|2|3|4|6,s-l&g=s,l,xl,12 */
+	/* Step -2: 11.1111px → 15.36px */
+	--font-size--2: clamp(0.6944rem, 0.6158rem + 0.3934vw, 0.96rem);
+	/* Step -1: 13.3333px → 19.2px */
+	--font-size--1: clamp(0.8333rem, 0.7247rem + 0.5432vw, 1.2rem);
+	/* Step 0: 16px → 24px */
+	--font-size-0: clamp(1rem, 0.8519rem + 0.7407vw, 1.5rem);
+	/* Step 1: 19.2px → 30px */
+	--font-size-1: clamp(1.2rem, 1rem + 1vw, 1.875rem);
+	/* Step 2: 23.04px → 37.5px */
+	--font-size-2: clamp(1.44rem, 1.1722rem + 1.3389vw, 2.3438rem);
+	/* Step 3: 27.648px → 46.875px */
+	--font-size-3: clamp(1.728rem, 1.3719rem + 1.7803vw, 2.9297rem);
+	/* Step 4: 33.1776px → 58.5938px */
+	--font-size-4: clamp(2.0736rem, 1.6029rem + 2.3533vw, 3.6621rem);
+	/* Step 5: 39.8131px → 73.2422px */
+	--font-size-5: clamp(2.4883rem, 1.8693rem + 3.0953vw, 4.5776rem);
 
-    /* Step -2: 11.1111px → 15.36px */
-    --font-size--2: clamp(0.6944rem, 0.6158rem + 0.3934vw, 0.96rem);
-    /* Step -1: 13.3333px → 19.2px */
-    --font-size--1: clamp(0.8333rem, 0.7247rem + 0.5432vw, 1.2rem);
-    /* Step 0: 16px → 24px */
-    --font-size-0: clamp(1rem, 0.8519rem + 0.7407vw, 1.5rem);
-    /* Step 1: 19.2px → 30px */
-    --font-size-1: clamp(1.2rem, 1rem + 1vw, 1.875rem);
-    /* Step 2: 23.04px → 37.5px */
-    --font-size-2: clamp(1.44rem, 1.1722rem + 1.3389vw, 2.3438rem);
-    /* Step 3: 27.648px → 46.875px */
-    --font-size-3: clamp(1.728rem, 1.3719rem + 1.7803vw, 2.9297rem);
-    /* Step 4: 33.1776px → 58.5938px */
-    --font-size-4: clamp(2.0736rem, 1.6029rem + 2.3533vw, 3.6621rem);
-    /* Step 5: 39.8131px → 73.2422px */
-    --font-size-5: clamp(2.4883rem, 1.8693rem + 3.0953vw, 4.5776rem);
+	/* PADDING */
+	/* will scale between 16px at 700px and 32px at 1200px. */
+	--card-padding: clamp(1rem, -0.4rem + 3.2vw, 2rem);
 
-    /* PADDING */
-    /* will scale between 16px at 700px and 32px at 1200px. */
-    --card-padding: clamp(1rem, -0.4rem + 3.2vw, 2rem);
+	/* will scale between 20px at 500px and 32px at 1200px. */
+	--section-padding: clamp(1.25rem, 0.714rem + 1.714vw, 2rem);
 
-    /* will scale between 20px at 500px and 32px at 1200px. */
-    --section-padding: clamp(1.25rem, 0.714rem + 1.714vw, 2rem);
-
-    /* will scale between 12x at 500px and 48px at 1200px. */
-    --page-padding: clamp(0.75rem, -0.857rem + 5.143vw, 3rem)
+	/* will scale between 12x at 500px and 48px at 1200px. */
+	--page-padding: clamp(0.75rem, -0.857rem + 5.143vw, 3rem);
 }
 
 html {
-    scroll-behavior: smooth;
+	scroll-behavior: smooth;
 }
 
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 body {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.2;
-    color: var(--text-grey)
+	font-family: var(--font-body);
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1.2;
+	color: var(--text-grey);
+	letter-spacing: -0.3px;
 }
 
 section {
-    padding: 1.5rem var(--page-padding) 2.5rem var(--page-padding)
+	padding: 1.5rem var(--page-padding) 2.5rem var(--page-padding);
 }
 
 h1,
@@ -119,54 +119,53 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: var(--font-display);
-    padding: 0;
-    margin: 0;
+	font-family: var(--font-display);
+	padding: 0;
+	margin: 0;
 }
 
 strong {
-    font-weight: 600;
+	font-weight: 600;
 }
 
 svg {
-    display: block;
-    width: 100%;
-    height: auto;
+	display: block;
+	width: 100%;
+	height: auto;
 }
 
 .card {
-    position: relative;
+	position: relative;
 
-    width: 100%;
-    max-width: max(75vw, 1200px);
-    height: 100%;
-    max-height: 100%;
-    padding: 2rem var(--card-padding);
-    background-color: var(--color-background);
-    border: 1px solid #929292;
-    box-shadow: -4px 5px 4px rgba(0, 0, 0, 0.25);
-    border-radius: 20px;
-    overflow: hidden;
+	width: 100%;
+	max-width: max(75vw, 1200px);
+	height: 100%;
+	max-height: 100%;
+	padding: 2rem var(--card-padding);
+	background-color: var(--color-background);
+	border: 1px solid #929292;
+	box-shadow: -4px 5px 4px rgba(0, 0, 0, 0.25);
+	border-radius: 20px;
+	overflow: hidden;
 }
 
-
 .card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+	content: '';
+	position: absolute;
+	inset: 0;
 
-    background-image: var(--card-texture);
-    pointer-events: none;
-    background-size: 600px 450px;
-    background-repeat: repeat;
-    background-position: top left;
-    mix-blend-mode: darken;
-    opacity: 0.3;
-    z-index: 0;
+	background-image: var(--card-texture);
+	pointer-events: none;
+	background-size: 600px 450px;
+	background-repeat: repeat;
+	background-position: top left;
+	mix-blend-mode: darken;
+	opacity: 0.3;
+	z-index: 0;
 }
 
 @media (max-width: 450px) {
-    section {
-        padding: 1rem var(--page-padding) 2rem var(--page-padding)
-    }
+	section {
+		padding: 1rem var(--page-padding) 2rem var(--page-padding);
+	}
 }
