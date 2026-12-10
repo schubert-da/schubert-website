@@ -2,7 +2,6 @@
 	import Footer from '$lib/components/Footer/Footer.svelte';
 	import ProcessSection from '$lib/components/Process/ProcessSection.svelte';
 	import HeroSection from '$lib/components/SectionCards/HomeSection/HeroSection.svelte';
-	import IntroSection from '$lib/components/SectionCards/HomeSection/IntroSection.svelte';
 	import WorkSection from '$lib/components/SectionCards/WorkSection/WorkSection.svelte';
 	import { scrollerParams, navSectionsConfig } from '$lib/utils/stores';
 	import Scroller from '@sveltejs/svelte-scroller';
