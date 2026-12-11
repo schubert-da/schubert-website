@@ -268,7 +268,7 @@
 					p {
 						display: inline-block;
 						max-width: 55ch;
-						font-size: var(--font-size-0);
+						font-size: calc(var(--font-size-0) - 1px);
 						line-height: 1.4;
 					}
 
